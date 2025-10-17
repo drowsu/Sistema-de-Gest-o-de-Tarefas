@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Tarefas</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        color: #696FC7;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body{
+        background-color: #ffff;
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .main{
+        text-align: center;
+        justify-content: space-between;
+        background-color: #ffff;
+        border-radius: 10px;
+        width: 1200px;
+        height: 850px;
+    }
+
+    .main h1{
+        color: #696FC7;
+        padding: 15px;
+    }
+
+    .cliente{
+        display: inline-block;
+        border-radius: 10px;
+        width: 500px;
+        min-height: 750px;
+        margin-left: 30px;
+        margin-right: 30px;
+        background-color: #ffff;
+        border-style: solid;
+        border-color: #A7AAE1;
+    }
+
+    .cliente h3{
+        margin-top: 10px;
+    }
+
+    .cliente input{
+        border-radius: 5px;
+        background-color: #ffff;
+        border-style: solid;
+        border-color: #A7AAE1;
+        font-size: larger;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        width: 300px;
+        height: 30px;
+        margin-top: 15px;
+        transition: 0.5s;
+        
+    }
+
+    .cliente input:hover{
+        background-color: #696FC7;
+        color: #ffff;
+    }
+
+    input::placeholder {
+      color: #696FC7;
+      transition: color 0.5s;
+    }
+
+    input:hover::placeholder {
+      color: #ffff;
+    }
+
+</style>
+<body>
+    <div class="main">
+        <h1>Controle de Tarefas</h1>
+        <div class="cliente">
+            <h3>1º Cliente</h3>
+            <input type="text" id="entrada" placeholder="Digite suas ideias...">
+            <p id="mensagens"></p>
+        </div>
+        <div class="cliente">
+            <h3>2º Cliente</h3>
+            <input type="text" id="entrada" placeholder="Digite suas ideias...">
+            <p id="mensagens"></p>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('entrada');
+        const container = document.getElementById('mensagens');
+    
+        input.addEventListener('keydown', function(event) {
+          if (event.key === 'Enter') {
+            const texto = input.value.trim();
+            if (texto !== '') {
+              const novaMensagem = document.createElement('div');
+              novaMensagem.className = 'mensagem';
+              novaMensagem.textContent = texto;
+              container.appendChild(novaMensagem);
+              input.value = '';
+            }
+          }
+        });
+      </script>
+</body>
+</html>
